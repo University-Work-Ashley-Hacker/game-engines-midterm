@@ -1,6 +1,7 @@
 class_name Enemy
 extends CharacterBody2D
 
+signal bubbled_state_changed(state: bool)
 signal popped
 
 var bubbled: bool = false
@@ -16,12 +17,6 @@ var dead: bool = false
 func _ready() -> void:
 	bubble_timer.timeout.connect(_on_bubble_timer_timeout)
 
-func _physics_process(_delta: float) -> void:
-	if in_bubble:
-		position = in_bubble.position
-	
-	if dead: return
-	
 
 func bubble(bub: Bubble) -> void:
 	bubble_timer.start()
@@ -30,6 +25,7 @@ func bubble(bub: Bubble) -> void:
 	hitbox.active = false
 	hurtbox.set_deferred("active", true)
 	col.set_deferred("disabled", true)
+	bubbled_state_changed.emit(true)
 
 func unbubble() -> void:
 	print("Unbubble")
@@ -39,20 +35,16 @@ func unbubble() -> void:
 	hurtbox.active = false
 	hitbox.set_deferred("active", true)
 	col.set_deferred("disabled", false)
+	bubbled_state_changed.emit(false)
 
 func pop() -> void:
 	popped.emit()
+	bubble_timer.stop()
 	if in_bubble: in_bubble.player.score += 50
 	
 	dead = true
 	in_bubble = null
 	bubbled = false
-
-	global_position = GameManager.get_random_floor_space()
-	
-	await get_tree().create_timer(1).timeout
-	GameManager.create_random_pickup(global_position)
-	queue_free()
 
 func _on_bubble_timer_timeout() -> void:
 	unbubble()

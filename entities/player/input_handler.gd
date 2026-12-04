@@ -44,6 +44,7 @@ func try_register_device_to_player(device: int) -> bool:
 	registered_deviced_dict.get_or_add(device, id_to_register)
 	id_to_register.device = device
 	_print("Sucessfully registered Device [{device}] to [{player}]".format({"device": device, "player": id_to_register}))
+	id_to_register.registered_sucessfully.emit()
 	return true
 #endregion
 

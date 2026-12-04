@@ -7,7 +7,9 @@
 [ext_resource type="Script" uid="uid://cjdbm0askrhu4" path="res://common/resources/player_id.gd" id="5_272bh"]
 [ext_resource type="Script" uid="uid://4t2mjk38cwv6" path="res://common/classes/bubble_factory.gd" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://pcbhlg7fkeg2" path="res://entities/score_label/score_label.gd" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://cst1pmtqpds3y" path="res://common/classes/object_pool.gd" id="7_efxa6"]
 [ext_resource type="Resource" uid="uid://voa87ek014hn" path="res://entities/score_pickup/main_pickup_pool.tres" id="8_4c57u"]
+[ext_resource type="PackedScene" uid="uid://q6pxj8u1eaa3" path="res://entities/bubble/bubble.tscn" id="8_dg77c"]
 [ext_resource type="PackedScene" uid="uid://bpp20xgbebx7v" path="res://entities/score_pickup/score_pickup.tscn" id="8_efxa6"]
 [ext_resource type="Script" uid="uid://cjew5c4gdtexh" path="res://common/classes/pickup_factory.gd" id="8_kek77"]
 
@@ -22,12 +24,12 @@ position_smoothing_enabled = true
 [node name="Entities" type="Node2D" parent="." unique_id=423713879]
 
 [node name="Player" parent="Entities" unique_id=1492643892 node_paths=PackedStringArray("bubble_factory") instance=ExtResource("1_ig7tw")]
-position = Vector2(229, 838)
+position = Vector2(213, 965)
 player_id = ExtResource("2_5vw27")
 bubble_factory = NodePath("../../Management/BubbleFactory")
 
 [node name="Player2" parent="Entities" unique_id=1505119479 node_paths=PackedStringArray("bubble_factory") instance=ExtResource("1_ig7tw")]
-position = Vector2(1463, 874.00006)
+position = Vector2(1598, 952.99994)
 rotation = -0.049040884
 scale = Vector2(0.9999999, 0.9999999)
 player_id = ExtResource("3_kek77")
@@ -41,9 +43,15 @@ bubble_factory = NodePath("../../Management/BubbleFactory")
 script = ExtResource("1_kek77")
 avaliable_ids = Array[ExtResource("5_272bh")]([ExtResource("2_5vw27"), ExtResource("3_kek77")])
 
-[node name="BubbleFactory" type="Node2D" parent="Management" unique_id=517757228 groups=["bubble_parent"]]
+[node name="BubbleFactory" type="Node2D" parent="Management" unique_id=517757228 node_paths=PackedStringArray("bubble_pool") groups=["bubble_parent"]]
 script = ExtResource("5_lquwl")
+bubble_pool = NodePath("BubbleObjectPool")
 metadata/_custom_type_script = "uid://4t2mjk38cwv6"
+
+[node name="BubbleObjectPool" type="Node" parent="Management/BubbleFactory" unique_id=190013511]
+script = ExtResource("7_efxa6")
+object = ExtResource("8_dg77c")
+debug = true
 
 [node name="PickupFactory" type="Node2D" parent="Management" unique_id=1524817622 node_paths=PackedStringArray("pickup_parent")]
 script = ExtResource("8_kek77")
@@ -73,11 +81,3 @@ text = "Score: "
 horizontal_alignment = 2
 script = ExtResource("6_7mycd")
 player_id = ExtResource("3_kek77")
-
-[node name="Actor" type="Node2D" parent="." unique_id=2040023598]
-
-[node name="Visuals" type="Node2D" parent="Actor" unique_id=883750651]
-
-[node name="Collision" type="Node2D" parent="Actor" unique_id=508384435]
-
-[node name="Management" type="Node" parent="Actor" unique_id=1901528684]

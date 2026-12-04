@@ -20,6 +20,7 @@ config/icon="res://misc/icon.svg"
 
 GameManager="*uid://yb0vf6v8cxg7"
 SaveManager="*uid://cq15sj4yslslg"
+SignalBus="*uid://bc21bcunr0756"
 
 [dialogic]
 

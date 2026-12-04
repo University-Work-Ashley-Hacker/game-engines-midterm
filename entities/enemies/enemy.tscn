@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://d677j00tb5t1"]
 
-[ext_resource type="Texture2D" uid="uid://1m2ff08nkayp" path="res://icon.svg" id="1_owq46"]
 [ext_resource type="Script" uid="uid://briolox8g0vka" path="res://entities/enemies/enemy.gd" id="1_twyc1"]
+[ext_resource type="Texture2D" uid="uid://blbum2l3mieoi" path="res://entities/enemies/ghost.png" id="2_vabdn"]
 [ext_resource type="Script" uid="uid://cpqris6g4mav5" path="res://common/components/core/hitbox_component_2d.gd" id="2_wqcwe"]
 [ext_resource type="Script" uid="uid://db5bkie8hvadi" path="res://common/components/core/stat_component.gd" id="3_msovg"]
 [ext_resource type="Script" uid="uid://dhmfg2xmqyv2c" path="res://common/components/core/health_component.gd" id="4_twyc1"]
 [ext_resource type="Script" uid="uid://ohndxl0y81dc" path="res://common/components/core/hurtbox_component_2d.gd" id="4_w4yt1"]
 [ext_resource type="Script" uid="uid://swhv3st1eoen" path="res://common/components/core/move_component2D.gd" id="7_ipr6v"]
+[ext_resource type="Script" uid="uid://blxosrchr56fn" path="res://common/statemachine/state_machine.gd" id="8_gj3y3"]
+[ext_resource type="Script" uid="uid://dmy605drcro67" path="res://entities/enemies/states/enemy_spawning.gd" id="9_56i32"]
+[ext_resource type="Script" uid="uid://b3nn1e2ctfbco" path="res://entities/enemies/states/enemy_default.gd" id="10_sb13e"]
+[ext_resource type="Script" uid="uid://cit6k28eucd8r" path="res://entities/enemies/states/enemy_bubbled.gd" id="12_vabdn"]
+[ext_resource type="Script" uid="uid://shyfc5k4vaqm" path="res://entities/enemies/states/enemy_dead.gd" id="13_5xow2"]
+[ext_resource type="Script" uid="uid://b2tif1fwpogy0" path="res://entities/enemies/states/enemy_shooting.gd" id="13_nrfwl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wqcwe"]
 radius = 50.0
@@ -29,8 +35,8 @@ shape = SubResource("CircleShape2D_wqcwe")
 [node name="Visuals" type="Node2D" parent="." unique_id=1420516198]
 
 [node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=656566636]
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("1_owq46")
+scale = Vector2(6.125, 6.125)
+texture = ExtResource("2_vabdn")
 
 [node name="Collision" type="Node2D" parent="." unique_id=1401928349]
 
@@ -54,14 +60,16 @@ health_component = NodePath("../../Management/HealthComponent")
 shape = SubResource("CircleShape2D_h2yge")
 disabled = true
 
-[node name="RayCast2D" type="RayCast2D" parent="Collision" unique_id=496029300]
-target_position = Vector2(0, 2000)
-
 [node name="Management" type="Node" parent="." unique_id=1918389287]
 
 [node name="StatComponent" type="Node" parent="Management" unique_id=155062236]
 unique_name_in_owner = true
 script = ExtResource("3_msovg")
+stats = {
+"health": 1,
+"max_health": 1,
+"move_speed": 300.0
+}
 metadata/_custom_type_script = "uid://db5bkie8hvadi"
 
 [node name="HealthComponent" type="Node" parent="Management" unique_id=118116707 node_paths=PackedStringArray("stat_component")]
@@ -80,3 +88,34 @@ script = ExtResource("7_ipr6v")
 actor = NodePath("../..")
 stat_component = NodePath("../StatComponent")
 metadata/_custom_type_script = "uid://swhv3st1eoen"
+
+[node name="MoveTimer" type="Timer" parent="Management" unique_id=1963616648]
+wait_time = 0.2
+one_shot = true
+
+[node name="FSM" type="Node" parent="." unique_id=763825232 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("8_gj3y3")
+initial_state = NodePath("Default")
+
+[node name="Spawning" type="Node" parent="FSM" unique_id=1938408232]
+script = ExtResource("9_56i32")
+
+[node name="Default" type="Node" parent="FSM" unique_id=57067730 node_paths=PackedStringArray("enemy", "_move_component", "_stat_component", "_sprite", "_move_timer")]
+script = ExtResource("10_sb13e")
+enemy = NodePath("../..")
+_move_component = NodePath("../../Management/MoveComponent2D")
+_stat_component = NodePath("../../Management/StatComponent")
+_sprite = NodePath("../../Visuals/Sprite2D")
+_move_timer = NodePath("../../Management/MoveTimer")
+
+[node name="Bubbled" type="Node" parent="FSM" unique_id=2070517485 node_paths=PackedStringArray("enemy")]
+script = ExtResource("12_vabdn")
+enemy = NodePath("../..")
+
+[node name="Shooting" type="Node" parent="FSM" unique_id=863270514]
+script = ExtResource("13_nrfwl")
+
+[node name="Dead" type="Node" parent="FSM" unique_id=1902973738 node_paths=PackedStringArray("enemy", "move_component")]
+script = ExtResource("13_5xow2")
+enemy = NodePath("../..")
+move_component = NodePath("../../Management/MoveComponent2D")

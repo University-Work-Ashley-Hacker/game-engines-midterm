@@ -8,6 +8,9 @@ signal input_jump_event
 @warning_ignore("unused_signal")
 signal input_bubble_event
 
+@warning_ignore("unused_signal")
+signal registered_sucessfully
+
 signal score_changed(new_score: int)
 
 @export var sprite: CompressedTexture2D

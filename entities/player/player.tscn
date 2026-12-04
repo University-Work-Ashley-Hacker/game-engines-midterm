@@ -7,21 +7,20 @@
 [ext_resource type="Script" uid="uid://ohndxl0y81dc" path="res://common/components/core/hurtbox_component_2d.gd" id="3_4k6dc"]
 [ext_resource type="Script" uid="uid://swhv3st1eoen" path="res://common/components/core/move_component2D.gd" id="3_up3c8"]
 [ext_resource type="Script" uid="uid://d2cbp7eaf67v1" path="res://common/components/core/lerp_component.gd" id="6_6j15o"]
+[ext_resource type="Script" uid="uid://blxosrchr56fn" path="res://common/statemachine/state_machine.gd" id="8_26q78"]
+[ext_resource type="Script" uid="uid://l8ki2qyw53ib" path="res://entities/player/states/player_idle.gd" id="9_7thud"]
+[ext_resource type="Script" uid="uid://bb1qmhuk141kq" path="res://entities/player/states/player_default.gd" id="10_a1qjk"]
+[ext_resource type="Script" uid="uid://cwneinsbyb2gx" path="res://entities/player/states/player_dead.gd" id="11_j3ovn"]
+[ext_resource type="Script" uid="uid://c4guqph2pjvj4" path="res://entities/player/states/player_transitioning.gd" id="12_a1qjk"]
+[ext_resource type="Script" uid="uid://b1k57rr3g08xa" path="res://entities/player/states/player_inactive.gd" id="13_j3ovn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7x0ag"]
 radius = 50.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1505119479 node_paths=PackedStringArray("move_component", "stat_component", "health_component", "pop_area", "pop_col", "sprite_2d", "bubble_cooldown_timer")]
+[node name="Player" type="CharacterBody2D" unique_id=1505119479]
 collision_layer = 2
 collision_mask = 33
 script = ExtResource("1_qiwj3")
-move_component = NodePath("Management/MoveComponent2D")
-stat_component = NodePath("Management/StatComponent")
-health_component = NodePath("Management/HealthComponent")
-pop_area = NodePath("Collision/PopArea")
-pop_col = NodePath("Collision/PopArea/CollisionShape2D2")
-sprite_2d = NodePath("Visuals/Sprite2D")
-bubble_cooldown_timer = NodePath("Management/BubbleCooldownTimer")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1660671401]
 shape = SubResource("CircleShape2D_7x0ag")
@@ -86,3 +85,36 @@ metadata/_custom_type_script = "uid://d2cbp7eaf67v1"
 [node name="BubbleCooldownTimer" type="Timer" parent="Management" unique_id=1581376820]
 wait_time = 0.2
 one_shot = true
+
+[node name="FSM" type="Node" parent="." unique_id=1231875495 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("8_26q78")
+initial_state = NodePath("Inactive")
+
+[node name="Idle" type="Node" parent="FSM" unique_id=2022761947 node_paths=PackedStringArray("player")]
+script = ExtResource("9_7thud")
+player = NodePath("../..")
+
+[node name="Default" type="Node" parent="FSM" unique_id=1261194223 node_paths=PackedStringArray("player", "health_component", "move_component", "stat_component", "pop_area", "pop_col", "sprite_2d", "bubble_cooldown_timer")]
+script = ExtResource("10_a1qjk")
+player = NodePath("../..")
+health_component = NodePath("../../Management/HealthComponent")
+move_component = NodePath("../../Management/MoveComponent2D")
+stat_component = NodePath("../../Management/StatComponent")
+pop_area = NodePath("../../Collision/PopArea")
+pop_col = NodePath("../../Collision/PopArea/CollisionShape2D2")
+sprite_2d = NodePath("../../Visuals/Sprite2D")
+bubble_cooldown_timer = NodePath("../../Management/BubbleCooldownTimer")
+
+[node name="Dead" type="Node" parent="FSM" unique_id=763032626 node_paths=PackedStringArray("move_component", "player", "sprite")]
+script = ExtResource("11_j3ovn")
+move_component = NodePath("../../Management/MoveComponent2D")
+player = NodePath("../..")
+sprite = NodePath("../../Visuals/Sprite2D")
+
+[node name="Transitioning" type="Node" parent="FSM" unique_id=1703179435 node_paths=PackedStringArray("actor")]
+script = ExtResource("12_a1qjk")
+actor = NodePath("../..")
+
+[node name="Inactive" type="Node" parent="FSM" unique_id=250321037 node_paths=PackedStringArray("player")]
+script = ExtResource("13_j3ovn")
+player = NodePath("../..")

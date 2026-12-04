@@ -80,6 +80,7 @@ func get_random_screen_space() -> Vector2:
 
 
 func change_level() -> void:
+	await get_tree().create_timer(3).timeout
 	current_level += 1
 	load_level(current_level)
 	await stage_changed

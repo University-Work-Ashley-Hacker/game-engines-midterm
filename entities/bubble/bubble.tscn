@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://db5bkie8hvadi" path="res://common/components/core/stat_component.gd" id="2_neirl"]
 [ext_resource type="Script" uid="uid://swhv3st1eoen" path="res://common/components/core/move_component2D.gd" id="3_neirl"]
 [ext_resource type="Script" uid="uid://dhmfg2xmqyv2c" path="res://common/components/core/health_component.gd" id="4_6487u"]
+[ext_resource type="Script" uid="uid://mboyhlisy5bx" path="res://entities/bubble/pooled_object.gd" id="5_alr3n"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wf1bm"]
 radius = 50.0
@@ -15,16 +16,18 @@ height = 100.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_neirl"]
 radius = 50.0
 
-[node name="Bubble" type="CharacterBody2D" unique_id=1770187446 node_paths=PackedStringArray("move_component", "stat_component", "initial_bubble_timer", "visual", "bubble_hitbox", "bubble_hitbox_col") groups=["bubble"]]
+[node name="Bubble" type="CharacterBody2D" unique_id=1770187446 node_paths=PackedStringArray("pooled_obj", "move_component", "stat_component", "initial_bubble_timer", "visual", "bubble_hitbox", "bubble_hitbox_col", "col") groups=["bubble"]]
 collision_layer = 16
 collision_mask = 17
 script = ExtResource("1_l7s23")
+pooled_obj = NodePath("Management/PooledObject2D")
 move_component = NodePath("Management/MoveComponent2D")
 stat_component = NodePath("Management/StatComponent")
 initial_bubble_timer = NodePath("Management/InitialBubbleTimer")
 visual = NodePath("Visuals/MeshInstance2D")
 bubble_hitbox = NodePath("Collision/BubbleHiitbox")
 bubble_hitbox_col = NodePath("Collision/BubbleHiitbox/CollisionShape2D")
+col = NodePath("CollisionShape2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=984094824]
 shape = SubResource("CircleShape2D_wf1bm")
@@ -73,4 +76,9 @@ metadata/_custom_type_script = "uid://dhmfg2xmqyv2c"
 [node name="InitialBubbleTimer" type="Timer" parent="Management" unique_id=1067200795]
 wait_time = 0.25
 one_shot = true
-autostart = true
+ignore_time_scale = true
+
+[node name="PooledObject2D" type="Node2D" parent="Management" unique_id=1534459236]
+unique_name_in_owner = true
+script = ExtResource("5_alr3n")
+metadata/_custom_type_script = "uid://mboyhlisy5bx"
