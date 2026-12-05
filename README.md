@@ -23,19 +23,35 @@ I added sprites and behaviour to the enemies using State Machines, and generally
 
 
 # Explanation
-## Optimization Design Patterns 
+## Optimization Design Patterns
+
 I used an ObjectPool for the creation of bubbles. It's likely doesn't improve performance but it's there. I already discussed why that is on Lab Activity 9 (i believe). It ended up being more annoying that it needed to be since Godot does not have a global enable/disable the same way Unity does. This means when you remove something from the pool you need to show() it, enable all collisions, reset all timers, etc. Specifically re-enabling timers was giving me some trouble since I was connecting the before_retrieved_from_pool signal to start the timer in _ready(). But it would call the signal before it was connected because of the ordering in the code. I ended up adding all pooled objects to the tree and then instantly removing them, so it calls the _ready() function first and connects the signal before it's emitted. I will not testify that after doing object pooling twice in Godot it just does not seem worth it. Mayhaps I should have done dirty_flag instead but thats so boring...
+<img width="777" height="355" alt="2026_12_04-21:33:52" src="https://github.com/user-attachments/assets/239536bf-d329-4fec-aaeb-0a0acdb59124" />
+
+
 
 ## Observer
-You saw my big long rant about the observer pattern (unless you are KC cuz you weren't there). My observer stuff in this project is the general use of Signals but especially as SignalBus autoload singleton that is used to essentially mimic static delegates. Instead of calling a signal locally it can be called through the SignalBus so that ANYTHING throughout the project can listen in on that signal. This was used for tracking the score when pickups were collected 
+You saw my big long rant about the observer pattern in [my presentation](https://docs.google.com/presentation/d/1wJySNxxwHRNrD9u5XxsOslaOUAUXDfgxWIykb0W2pcE/edit?usp=sharing) (unless you are KC cuz you weren't there). My observer stuff in this project is the general use of Signals but especially as SignalBus autoload singleton that is used to essentially mimic static delegates. Instead of calling a signal locally it can be called through the SignalBus so that ANYTHING throughout the project can listen in on that signal. This was used for tracking the score when pickups were collected 
+<img width="1024" height="548" alt="BikeController_Signal" src="https://github.com/user-attachments/assets/cb6ff396-20ee-4ed4-99ce-3652caeb1b62" />
 
 ## State
 Data the describes an object’s current condition. I used state machines to handle object level state.
+<img width="1012" height="890" alt="playerstatemachine" src="https://github.com/user-attachments/assets/0b228a63-c397-41e0-8165-509455698cf0" />
 
+I made some changes to the enemy state machine because I realized it didn't make sense to split up the moving and falling logic when they could easily be handled in a 'Default' state.
 
+<img width="2338" height="890" alt="StateMachineChanges" src="https://github.com/user-attachments/assets/94e0ec53-d5c9-4118-b183-a57b5d2209e6" />
 
 
 ## Performance Profiling
+### Before
+
+
+### After 
+<img width="1010" height="862" alt="2026_12_04-21:35:00" src="https://github.com/user-attachments/assets/c12cf05e-a4b5-4cbb-8c77-319243f567ad" />
+
+Do with this information what you will
+
 
 # Third party assets & AI Acknowledgement
 ## Third party assets 
