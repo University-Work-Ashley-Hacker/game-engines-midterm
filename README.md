@@ -45,10 +45,12 @@ I made some changes to the enemy state machine because I realized it didn't make
 
 ## Performance Profiling
 ### Before
+<img width="1000" height="867" alt="2026_12_04-21:38:41" src="https://github.com/user-attachments/assets/440f4a86-4ac6-49f2-8af0-1ddf6aec309d" />
 
 
 ### After 
-<img width="1010" height="862" alt="2026_12_04-21:35:00" src="https://github.com/user-attachments/assets/c12cf05e-a4b5-4cbb-8c77-319243f567ad" />
+<img width="1025" height="871" alt="2026_12_04-21:40:38" src="https://github.com/user-attachments/assets/f73e6da7-3e6d-46d2-b7d8-efe5cd40e453" />
+
 
 Do with this information what you will
 
