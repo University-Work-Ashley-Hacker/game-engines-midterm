@@ -45,14 +45,19 @@ I made some changes to the enemy state machine because I realized it didn't make
 
 ## Performance Profiling
 ### Before
+
+You can see exactly where I started just spamming bubbles quite easily on this screen
 <img width="1000" height="867" alt="2026_12_04-21:38:41" src="https://github.com/user-attachments/assets/440f4a86-4ac6-49f2-8af0-1ddf6aec309d" />
 
 
 ### After 
+
+Smaller graph indicating that performance was overall Improved by object pooling... Maybe
 <img width="1025" height="871" alt="2026_12_04-21:40:38" src="https://github.com/user-attachments/assets/f73e6da7-3e6d-46d2-b7d8-efe5cd40e453" />
 
 
 Do with this information what you will
+There's a lot of different variables that can affect this so I don't know how totally accurate it is. I could sit here and lie and say LOOK HOW MUCH SMALLER THE SECOND GRAPH IS THAT MEANS IT IS BETTER!! But I'm pretty sure most of the performance hit comes from the physics_process AKA handling the physics between bubbles. I probably just talked myself out of some points but Idc I'd rather be honest.
 
 
 # Third party assets & AI Acknowledgement
