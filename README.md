@@ -1,5 +1,7 @@
 # Final Project Check In
 
+## [Presentation](https://docs.google.com/presentation/d/1wJySNxxwHRNrD9u5XxsOslaOUAUXDfgxWIykb0W2pcE/edit?usp=sharing)
+
 In order to connect a controller to a character, you have to press the button labelled Start below.
 
 # Controls
